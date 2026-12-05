@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --nav: rgba(255, 255, 255, 0.85);
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --ink: #111827;
+  --ink2: #374151;
+  --heading: #1e293b;
+  --body: #4b5563;
+  --muted: #6b7280;
+  --chip: #f3f4f6;
+  --tint: #f1f2f4;
+  --tint-ink: #374151;
+  --cover: #d4d7dd;
+  --btn-bg: #111827;
+  --btn-ink: #ffffff;
+  --avatar: #1f2937;
+  --ok-bg: #ecfdf3;
+  --ok-ink: #166534;
+  --danger: #b91c1c;
+  --card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0b0d;
+  --card: #141416;
+  --nav: rgba(11, 11, 13, 0.85);
+  --border: #26262b;
+  --border-strong: #3a3a41;
+  --ink: #f3f4f6;
+  --ink2: #d1d5db;
+  --heading: #f1f5f9;
+  --body: #aeb4c0;
+  --muted: #9aa1af;
+  --chip: #202024;
+  --tint: #232328;
+  --tint-ink: #e5e7eb;
+  --cover: #2c2c33;
+  --btn-bg: #f3f4f6;
+  --btn-ink: #0e1015;
+  --avatar: #26262b;
+  --ok-bg: #12301f;
+  --ok-ink: #86efac;
+  --danger: #fca5a5;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* The design uses line-height 1.6 throughout. */
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-nav: var(--nav);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-chip: var(--chip);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-btn: var(--btn-bg);
+  --color-btn-ink: var(--btn-ink);
+  --color-avatar: var(--avatar);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-ink: var(--ok-ink);
+  --color-danger: var(--danger);
+  --shadow-card: var(--card-shadow);
+  --animate-caret: caret-blink 1s step-end infinite;
+
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchor targets so the sticky nav does not cover section titles. */
+  scroll-padding-top: 108px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Page column: same stepped widths as a Bootstrap-style container (540 / 720 / 960 / 1140px). */
+@utility page-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    max-width: 540px;
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 720px;
+  }
+  @media (width >= 64rem) {
+    max-width: 960px;
+  }
+  @media (width >= 80rem) {
+    max-width: 1140px;
+  }
+}

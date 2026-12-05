@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (keep the example)
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.log
+coverage
+.vercel
+
+# written by `next dev` for AI coding tools
+AGENTS.md
