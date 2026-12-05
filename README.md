@@ -2,7 +2,7 @@
 
 Personal portfolio built with Next.js (App Router), TypeScript and Tailwind CSS v4. It has light and dark themes and a working contact form (Resend). There is no database.
 
-- **Live site:** TODO: add the Vercel URL
+- **Live site:** https://jabediqbaljoy-portfolio.vercel.app
 - **Screenshots:** TODO: add screenshots
 - **Tech stack:** Next.js, TypeScript, Tailwind CSS, Resend
 
