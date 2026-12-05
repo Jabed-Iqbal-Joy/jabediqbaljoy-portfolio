@@ -36,7 +36,7 @@ All content lives in **`src/data/profile.ts`**: name, nickname, summary, socials
 - **Awards:** add `certificate: { path, alt }` to show a "View certificate" button that opens the image enlarged (put images in `public/awards/`), and/or `url` for a "View post" link.
 - **Contests:** set `rank` to show a number in the badge. Leave it out to show a code icon. `url` turns the name into a link.
 - **Profile photo:** add `public/profile.jpg` and rebuild. Until then the avatar shows the initials.
-- **Cover images:** `public/cover-light.webp` and `public/cover-dark.webp`.
+- **Cover images:** `public/cover-light.webp` and `public/cover-dark.webp` (924×140) for wider screens, and `public/cover-light-mbl.webp` and `public/cover-dark-mbl.webp` (390×140) for phones under 480px.
 - **Colours:** theme tokens are CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
 
 ## Environment variables

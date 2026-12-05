@@ -19,7 +19,7 @@ export function Avatar() {
           alt={profile.name}
           width={132}
           height={132}
-          priority
+          preload
           className="size-full object-cover object-[center_18%]"
         />
       ) : (
