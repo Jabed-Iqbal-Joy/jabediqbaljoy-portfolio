@@ -1,5 +1,6 @@
-import { Building2, Trophy } from "lucide-react";
+import { ArrowUpRight, Building2, Trophy } from "lucide-react";
 import { profile } from "@/data/profile";
+import { AwardCertificate } from "./AwardCertificate";
 import { Card } from "./ui/Card";
 import { Chip } from "./ui/Chip";
 import { Section } from "./ui/Section";
@@ -23,6 +24,23 @@ export function Awards() {
                 {a.org}
               </p>
               <p className="text-sm text-muted">{a.description}</p>
+              {(a.certificate || a.url) && (
+                <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                  {a.certificate && <AwardCertificate title={`${a.title}, ${a.date}`} image={a.certificate} />}
+                  {a.url && (
+                    <a
+                      href={a.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-1 rounded-lg px-1 text-sm font-medium text-ink underline-offset-4 hover:underline"
+                    >
+                      View post
+                      <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              )}
             </Card>
           </li>
         ))}

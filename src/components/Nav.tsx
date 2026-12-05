@@ -1,9 +1,10 @@
 import { Download } from "lucide-react";
 import { profile } from "@/data/profile";
+import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { ButtonLink } from "./ui/Button";
 
-const links = [
+const links: { href: `#${string}`; label: string }[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
@@ -24,27 +25,7 @@ export function Nav() {
         <a href="#top" className="shrink-0 rounded text-base font-bold text-ink">
           {profile.name}.
         </a>
-        <ul className="order-last -mx-4 flex w-[calc(100%+2rem)] gap-x-1 overflow-x-auto px-2 pb-1.5 text-sm text-muted [scrollbar-width:none] lg:order-none lg:mx-0 lg:w-auto lg:gap-x-2 lg:overflow-visible lg:px-6 lg:pb-0">
-          {links.map((link) => (
-            <li key={link.href} className="shrink-0">
-              <a href={link.href} className="inline-block rounded p-2 transition-colors hover:text-ink">
-                {link.label}
-              </a>
-            </li>
-          ))}
-          {/* On small screens Resume lives in the scrollable link row. */}
-          <li className="shrink-0 lg:hidden">
-            <a
-              href={profile.resumeUrl}
-              download={profile.resumeFileName}
-              aria-label="Download resume"
-              className="inline-flex items-center gap-1.5 rounded p-2 transition-colors hover:text-ink"
-            >
-              <Download size={15} strokeWidth={1.8} aria-hidden="true" />
-              Resume
-            </a>
-          </li>
-        </ul>
+        <NavLinks links={links} resumeUrl={profile.resumeUrl} resumeFileName={profile.resumeFileName} />
         <div className="ml-auto flex items-center justify-end gap-3 py-2 lg:flex-1">
           <ThemeToggle />
           <a

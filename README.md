@@ -33,6 +33,7 @@ All content lives in **`src/data/profile.ts`**: name, nickname, summary, socials
 - **Experience / education:** use `bullets` for a list or `paragraphs` for plain text. `tags` renders the chips. The first item opens by default.
 - **Projects:** add an object to the `projects` array. Each project renders as its own card in the order listed. Buttons for `githubUrl`, `liveUrl` and `videoUrl` show only when set, and `demoRequestSubject` adds a "Request demo" email button. Add `screenshots` (`{ path, alt }`) to show a two-column gallery with a click-to-enlarge view. Put the images under `public/projects/<project>/`, made from demo data only.
 - **Resume:** replace `public/Jabed-Iqbal-Joy-Resume.pdf` with your latest PDF. `resumeUrl` and `resumeFileName` in `profile.ts` control the link and the downloaded file name.
+- **Awards:** add `certificate: { path, alt }` to show a "View certificate" button that opens the image enlarged (put images in `public/awards/`), and/or `url` for a "View post" link.
 - **Contests:** set `rank` to show a number in the badge. Leave it out to show a code icon. `url` turns the name into a link.
 - **Profile photo:** add `public/profile.jpg` and rebuild. Until then the avatar shows the initials.
 - **Cover images:** `public/cover-light.webp` and `public/cover-dark.webp`.

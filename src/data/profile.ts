@@ -49,11 +49,13 @@ export interface Contest {
 
 export type ProjectIcon = "package" | "server" | "code" | "globe";
 
-export interface ProjectScreenshot {
+export interface ImageAsset {
   /** Path under /public, e.g. "/projects/paperco-erp/dashboard.png". */
   path: string;
   alt: string;
 }
+
+export type ProjectScreenshot = ImageAsset;
 
 export interface Project {
   title: string;
@@ -79,6 +81,10 @@ export interface Award {
   org: string;
   date: string;
   description: string;
+  /** Certificate image under /public, opened enlarged by "View certificate". */
+  certificate?: ImageAsset;
+  /** Link to a post or page about the award. */
+  url?: string;
 }
 
 export interface Profile {
@@ -134,10 +140,10 @@ export const profile: Profile = {
   resumeFileName: "Jabed-Iqbal-Joy-Resume.pdf",
 
   socials: {
-    github: "https://github.com/your-username",
-    x: "https://x.com/your-username",
-    linkedin: "https://www.linkedin.com/in/your-username",
-    medium: "https://medium.com/@your-username",
+    github: "https://github.com/Jabed-Iqbal-Joy",
+    x: "", // add your X profile URL
+    linkedin: "https://www.linkedin.com/in/jabed-iqbal-joy/",
+    medium: "", // add your Medium profile URL
   },
 
   skills: [
@@ -258,6 +264,7 @@ export const profile: Profile = {
       tags: ["Onsite", "National"],
       footerLabel: "Placed",
       footerValue: "20th",
+      url: "https://toph.co/c/cuet-inter-university-codestorm-1-0/standings",
     },
     {
       name: "CUET IUPC Divisional 2022",
@@ -266,6 +273,7 @@ export const profile: Profile = {
       tags: ["Onsite", "Divisional"],
       footerLabel: "Placed",
       footerValue: "16th",
+      url: "https://toph.co/c/cuet-cse-fest-2022-inter-university-divisional/standings",
     },
     {
       name: "ICPC Asia Dhaka Regional 2022",
@@ -282,6 +290,7 @@ export const profile: Profile = {
       tags: ["Onsite", "National"],
       footerLabel: "Placed",
       footerValue: "56th",
+      url: "https://bapsoj.org/contests/ncpc-onsite-2023-hosted-by-ju/standings",
     },
     {
       name: "ICPC Asia Dhaka Regional 2023",
@@ -290,6 +299,7 @@ export const profile: Profile = {
       tags: ["Onsite", "ICPC"],
       footerLabel: "Placed",
       footerValue: "76th",
+      url: "https://bapsoj.org/contests/icpc-dhaka-regional-site-2023/standings",
     },
   ],
 

@@ -1,4 +1,4 @@
-import { CodeXml } from "lucide-react";
+import { ArrowUpRight, CodeXml } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Card } from "./ui/Card";
 import { Chip } from "./ui/Chip";
@@ -21,7 +21,13 @@ export function Contests() {
                       className="rounded underline-offset-4 hover:underline"
                     >
                       {c.name}
-                      <span className="sr-only"> profile (opens in a new tab)</span>
+                      <ArrowUpRight
+                        size={15}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                        className="ml-1 inline-block align-[-2px] text-muted"
+                      />
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (
                     c.name
