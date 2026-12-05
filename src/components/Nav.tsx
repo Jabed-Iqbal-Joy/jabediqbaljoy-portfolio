@@ -1,10 +1,13 @@
 import { Download } from "lucide-react";
 import { profile } from "@/data/profile";
+import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { ButtonLink } from "./ui/Button";
 
-const links: { href: `#${string}`; label: string }[] = [
+export type NavLink = { href: `#${string}`; label: string };
+
+const links: NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
@@ -18,27 +21,29 @@ const links: { href: `#${string}`; label: string }[] = [
 export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-nav backdrop-blur-md">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex min-h-14 max-w-[1400px] flex-wrap items-center px-4 lg:flex-nowrap"
-      >
+      <nav aria-label="Main" className="relative mx-auto flex h-14 max-w-[1400px] items-center px-4">
         <a href="#top" className="shrink-0 rounded text-base font-bold text-ink">
           {profile.name}.
         </a>
-        <NavLinks links={links} resumeUrl={profile.resumeUrl} resumeFileName={profile.resumeFileName} />
-        <div className="ml-auto flex items-center justify-end gap-3 py-2 lg:flex-1">
+
+        {/* Desktop: inline links, theme toggle, Resume and Hire me. */}
+        <NavLinks links={links} />
+        <div className="hidden flex-1 items-center justify-end gap-3 lg:flex">
           <ThemeToggle />
           <a
             href={profile.resumeUrl}
             download={profile.resumeFileName}
             aria-label="Download resume"
-            className="hidden min-h-10 items-center gap-1.5 rounded px-1 text-sm font-medium text-muted transition-colors hover:text-ink lg:inline-flex"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded px-1 text-sm font-medium text-muted transition-colors hover:text-ink"
           >
             <Download size={15} strokeWidth={1.8} aria-hidden="true" />
             Resume
           </a>
           <ButtonLink href="#contact">Hire me</ButtonLink>
         </div>
+
+        {/* Below 1024px: one menu button, like the reference site. */}
+        <MobileMenu links={links} resumeUrl={profile.resumeUrl} resumeFileName={profile.resumeFileName} />
       </nav>
     </header>
   );

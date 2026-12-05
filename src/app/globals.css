@@ -90,7 +90,7 @@
 html {
   scroll-behavior: smooth;
   /* Offset anchor targets so the sticky nav does not cover section titles. */
-  scroll-padding-top: 108px;
+  scroll-padding-top: 72px;
 }
 
 @media (min-width: 1024px) {

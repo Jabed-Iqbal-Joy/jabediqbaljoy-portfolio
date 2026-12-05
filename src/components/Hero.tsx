@@ -12,8 +12,8 @@ export function Hero() {
     <section id="about" aria-label="About" className="page-container pt-6 sm:pt-[52px]">
       <Card className="relative flex flex-col items-center overflow-hidden px-5 pb-8 sm:px-11 sm:pb-9">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[140px] bg-[var(--cover)]">
-          <Image src="/cover-light.webp" alt="" fill priority sizes="(max-width: 1280px) 100vw, 1092px" className="object-cover dark:hidden" />
-          <Image src="/cover-dark.webp" alt="" fill priority sizes="(max-width: 1280px) 100vw, 1092px" className="hidden object-cover dark:block" />
+          <Image src="/cover-light.webp" alt="" fill priority sizes="(max-width: 1280px) 100vw, 1092px" className="object-cover object-left lg:object-center dark:hidden" />
+          <Image src="/cover-dark.webp" alt="" fill priority sizes="(max-width: 1280px) 100vw, 1092px" className="hidden object-cover object-left lg:object-center dark:block" />
         </div>
 
         <Avatar />
